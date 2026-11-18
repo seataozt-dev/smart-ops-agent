@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 密钥和本地配置
+.env
+.env.*
+!.env.example
+
+# 前端
+node_modules/
+dist/
+
+# 部署和编辑器
+.vercel/
+.vscode/
