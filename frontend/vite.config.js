@@ -6,8 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Codex 改修 / Codex 修改
-  // APIリクエストを開発用バックエンドへ転送する / 将 API 请求转发到开发后端
+  // APIリクエストを開発用バックエンドへ転送する
   server: {
     proxy: {
       '/api': {

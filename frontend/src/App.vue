@@ -1,18 +1,27 @@
-<!-- Codex 改修 / Codex 修改 -->
 <!-- <script setup></script> -->
 <script setup>
+// ホーム
+import HomePage from './components/HomePage.vue'
+// 注文照会
+import OrderSearch from './components/OrderSearch.vue'
+// Agent対話
+import AgentChat from './components/AgentChat.vue'
+// バックエンド接続確認
 import HealthCheck from './components/HealthCheck.vue'
+import './styles/home.css'
 </script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <HomePage>
+    <template #orders>
+      <OrderSearch />
+      <AgentChat />
+    </template>
 
-  <!-- Codex 改修：接続確認コンポーネントを追加 / Codex 修改：添加连接检查组件 -->
-  <HealthCheck />
+    <template #apicheck>
+      <HealthCheck />
+    </template>
+  </HomePage>
 </template>
 
 <style scoped></style>
