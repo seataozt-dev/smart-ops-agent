@@ -134,7 +134,11 @@ def normalize(values: list[float]) -> list[float]:
 # 文書ファイルの SHA-256 ハッシュ値を計算します。
 # 索引作成後に文書が変更されていないかを確認するために使用します。
 def document_hash(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # return hashlib.sha256(path.read_bytes()).hexdigest()
+    text = path.read_text(encoding="utf-8")
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
 
 # 保存済みの索引と現在の文書・設定が一致するかを確認します。
 # 検索文をベクトル化して各文書片との類似度を計算し、上位の規定を本文・出典・スコア付きで返します。
